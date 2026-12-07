@@ -1,0 +1,6 @@
+# Local secrets for `npm run preview` (Cloudflare runtime). Copy to .dev.vars. Never commit.
+TWELVEDATA_API_KEY=
+FINNHUB_API_KEY=
+POLYGON_API_KEY=
+COINGECKO_API_KEY=
+FMP_API_KEY=

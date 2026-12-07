@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root, [data-theme="dark"] {
+  --bg: 9 10 11; --panel: 17 19 21; --raised: 26 29 32; --line: 38 42 46;
+  --ink: 230 234 236; --mute: 130 138 145;
+  --xsell: 168 22 48; --sell: 239 68 68; --wait: 214 160 24; --buy: 34 197 94; --xbuy: 80 255 150;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: 244 245 246; --panel: 255 255 255; --raised: 238 240 242; --line: 214 218 222;
+  --ink: 20 24 28; --mute: 98 106 114;
+  --xsell: 153 18 40; --sell: 205 40 40; --wait: 168 118 0; --buy: 20 150 70; --xbuy: 8 120 60;
+  color-scheme: light;
+}
+
+body { @apply bg-bg text-ink font-sans antialiased; }
+.num { @apply font-mono tabular-nums; }
+:focus-visible { outline: 2px solid rgb(var(--buy)); outline-offset: 2px; }
+
+/* One deliberate motion: the status dot pulses only while a live feed is connected. */
+@keyframes pulse-dot { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.live-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } * { transition: none !important; } }
